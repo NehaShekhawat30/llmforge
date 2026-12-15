@@ -1,3 +1,14 @@
+# Legacy mlx-lm test module: skip cleanly where mlx is unavailable
+# (mlx only ships for Apple Silicon) instead of erroring at collection.
+import unittest as _unittest
+
+try:
+    import mlx.core  # noqa: F401
+except ImportError:
+    raise _unittest.SkipTest(
+        "requires mlx (Apple Silicon); legacy mlx-lm test, not yet ported"
+    )
+
 # Copyright © 2024 Apple Inc.
 import copy
 import importlib

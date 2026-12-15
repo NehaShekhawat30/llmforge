@@ -10,7 +10,10 @@ import json
 import shlex
 from typing import Any
 
-import regex as re
+try:
+    import regex as re
+except ImportError:  # regex is optional; patterns are stdlib-compatible
+    import re
 
 _func_name_regex = re.compile(r"^(.*?)<arg_key>", re.DOTALL)
 _func_arg_regex = re.compile(

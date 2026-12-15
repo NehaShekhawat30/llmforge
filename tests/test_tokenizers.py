@@ -1,3 +1,9 @@
+import importlib.util as _ilu
+import unittest as _unittest
+
+if _ilu.find_spec("huggingface_hub") is None:
+    raise _unittest.SkipTest("requires huggingface_hub and network access")
+
 # Copyright © 2024 Apple Inc.
 
 import unittest

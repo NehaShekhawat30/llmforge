@@ -3,7 +3,10 @@
 import json
 from typing import Any
 
-import regex as re
+try:
+    import regex as re
+except ImportError:  # regex is optional; patterns are stdlib-compatible
+    import re
 
 _tool_call_regex = re.compile(r"\s*(\w+)\[ARGS\]\s*(\{.*\})", re.DOTALL)
 

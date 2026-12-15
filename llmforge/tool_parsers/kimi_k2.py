@@ -8,7 +8,10 @@ import ast
 import json
 from typing import Any
 
-import regex as re
+try:
+    import regex as re
+except ImportError:  # regex is optional; patterns are stdlib-compatible
+    import re
 
 # kimi has a fixed function naming scheme, with a json formatted arg
 #   functions.multiply:0<|tool_call_argument_begin|>{"a": 2, "b": 3}

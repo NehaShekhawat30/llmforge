@@ -1,7 +1,10 @@
 import json
 from typing import Any
 
-import regex as re
+try:
+    import regex as re
+except ImportError:  # regex is optional; patterns are stdlib-compatible
+    import re
 
 tool_call_start: str = "<minimax:tool_call>"
 tool_call_end: str = "</minimax:tool_call>"

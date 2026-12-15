@@ -1,3 +1,12 @@
+# Script-style integration test: it loads a real model at import time,
+# so only run it directly (`python tests/test_devices.py`), never during collection.
+import unittest as _unittest
+
+if __name__ != "__main__":
+    raise _unittest.SkipTest(
+        "script-style integration test; run it directly, it downloads a model"
+    )
+
 """Test device parameter"""
 
 import os, sys

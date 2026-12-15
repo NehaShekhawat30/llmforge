@@ -1,3 +1,9 @@
+import importlib.util as _ilu
+import unittest as _unittest
+
+if _ilu.find_spec("torch") is None:
+    raise _unittest.SkipTest("requires torch")
+
 import argparse
 import unittest
 from unittest.mock import MagicMock, patch
