@@ -48,19 +48,10 @@ from llmforge import InferenceEngine
 # Create inference engine
 engine = InferenceEngine("Qwen/Qwen3-0.6B")
 
-# Streaming generation
-print("Model: ", end="", flush=True)
-for text in engine.generate("Explain quantum computing.", max_tokens=200):
-    print(text, end="", flush=True)
-print()
-
-# Non-streaming
 response = engine.generate(
-    "What is Python?",
-    max_tokens=100,
+    "Explain quantum computing.",
+    max_tokens=200,
     temperature=0.7,
-    top_p=0.9,
-    stream=False
 )
 print(response)
 ```
@@ -73,19 +64,18 @@ from llmforge import RLEngine
 # Create RL engine directly
 rl = RLEngine("Qwen/Qwen3-0.6B")
 
-# Generate with self-improvement
-print("Model: ", end="", flush=True)
-for text in rl.generate(
+# Generate with self-improvement (strategies: "auto", "best_of_n",
+# "refine", "expand", "consensus")
+response = rl.generate(
     "Explain gravity.",
-    strategy="self_critique",
-    max_tokens=200
-):
-    print(text, end="", flush=True)
-print()
+    strategy="refine",
+    max_tokens=200,
+)
+print(response)
 
-# Score text quality
-scores = rl.score("Your generated text here", reference="Original prompt")
-print(f"Quality scores: {scores}")
+# Score text quality (0.0-1.0)
+score = rl.scorer.score("Your generated text here")
+print(f"Quality score: {score}")
 ```
 
 ### Chat API
@@ -100,8 +90,7 @@ messages = [
     {"role": "user", "content": "What is 2+2?"},
 ]
 
-for text in engine.chat(messages, max_tokens=50):
-    print(text, end="", flush=True)
+print(engine.chat(messages, max_tokens=50))
 ```
 
 ### Command Line
@@ -113,8 +102,9 @@ llmforge generate --model Qwen/Qwen3-0.6B --prompt "Hello, how are you?"
 # Chat REPL
 llmforge chat --model Qwen/Qwen3-0.6B
 
-# Quantize and run large models
-llmforge generate --model meta-llama/Llama-3-70B --bits 4
+# Check the CLI is installed correctly (no model download needed)
+llmforge --help
+llmforge --version
 ```
 
 ## Configuration Options
@@ -159,13 +149,10 @@ response = engine.generate(
     prompt="Your prompt here",
     max_tokens=512,           # Maximum tokens to generate
     temperature=0.7,          # Sampling temperature (0 = greedy)
-    top_p=0.9,                # Nucleus sampling threshold
-    top_k=50,                 # Top-k sampling
-    repetition_penalty=1.1,   # Penalty for repeated tokens
-    stop_words=["\n\n"],      # Stop on these strings
-    enable_thinking=True,     # Show model's reasoning
-    stream=True,              # Stream tokens
 )
+
+# The low-level CLI exposes more sampling controls:
+#   llmforge generate --help   (--top-p, --top-k, --min-p, --seed, ...)
 ```
 
 ## Architecture
@@ -184,7 +171,7 @@ BaseEngine
     └── Chat API
         │
         └── RLEngine
-            ├── QualityScorer (NLTK-based)
+            ├── QualityScorer (heuristic)
             ├── Best-of-N strategy
             ├── Self-critique strategy
             ├── Iterative refinement
