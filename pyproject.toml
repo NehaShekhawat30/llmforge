@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llmforge"
-version = "0.1.0"
+dynamic = ["version"]
 description = "LLM Inference and RL Self-Improvement Engine - Built on PyTorch"
 readme = "README.md"
 license = {text = "LLMForge Commercial License"}
@@ -47,6 +47,29 @@ dependencies = [
     "psutil>=5.9.0",
     "nltk>=3.8.0",
 ]
+
+[project.scripts]
+llmforge = "llmforge.cli:main"
+"llmforge.awq" = "llmforge.quant.awq:main"
+"llmforge.benchmark" = "llmforge.benchmark:main"
+"llmforge.cache_prompt" = "llmforge.cache_prompt:main"
+"llmforge.chat" = "llmforge.chat:main"
+"llmforge.convert" = "llmforge.convert:main"
+"llmforge.dwq" = "llmforge.quant.dwq:main"
+"llmforge.dynamic_quant" = "llmforge.quant.dynamic_quant:main"
+"llmforge.evaluate" = "llmforge.evaluate:main"
+"llmforge.fuse" = "llmforge.fuse:main"
+"llmforge.generate" = "llmforge.generate:main"
+"llmforge.gptq" = "llmforge.quant.gptq:main"
+"llmforge.lora" = "llmforge.lora:main"
+"llmforge.manage" = "llmforge.manage:main"
+"llmforge.perplexity" = "llmforge.perplexity:main"
+"llmforge.server" = "llmforge.server:main"
+"llmforge.share" = "llmforge.share:main"
+"llmforge.upload" = "llmforge.upload:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "llmforge._version.__version__"}
 
 [project.optional-dependencies]
 test = [

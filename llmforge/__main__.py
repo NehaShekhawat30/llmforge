@@ -1,6 +1,6 @@
-# Copyright © 2025 Apple Inc.
+import sys
+
+from . import cli
 
 if __name__ == "__main__":
-    from . import cli
-
-    cli.main()
+    sys.exit(cli.main())

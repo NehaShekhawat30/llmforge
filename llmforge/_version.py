@@ -1,3 +1,3 @@
-# Copyright © 2023-2025 Apple Inc.
+"""LLMForge version. Single source of truth; pyproject.toml reads this."""
 
-__version__ = "0.31.2"
+__version__ = "0.1.0"
