@@ -1,5 +1,7 @@
 # LLMForge
 
+![LLMForge](assets/banner.svg)
+
 [![GitHub stars](https://img.shields.io/github/stars/ZandrixAI/llmforge?style=flat)](https://github.com/ZandrixAI/llmforge/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/ZandrixAI/llmforge)](https://github.com/ZandrixAI/llmforge/commits/main)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
@@ -23,19 +25,9 @@
 
 ## Installation
 
-**With pip**:
-
-```sh
-pip install llmforge
-```
-
-**With uv**:
-
-```sh
-uv pip install llmforge
-```
-
-**From source**:
+**From source** (PyPI release coming — the `llmforge` name on PyPI
+currently belongs to an unrelated placeholder package, so
+`pip install llmforge` does not install this project yet):
 
 ```sh
 git clone https://github.com/ZandrixAI/llmforge.git
@@ -122,6 +114,38 @@ llmforge --help
 llmforge --version
 ```
 
+## Verified demo
+
+This was run end to end on CPU (Python 3.12, torch 2.15+cpu,
+transformers 5.27) against a tiny random-weight Qwen3
+(`optimum-intel-internal-testing/tiny-random-qwen3`, ~35 MB download).
+The weights are random, so the text is gibberish — the point is that
+loading, tokenization, and generation all work through the real
+`InferenceEngine` path:
+
+```sh
+python examples/quickstart.py
+```
+
+```
+[llmforge] Model: optimum-intel-internal-testing/tiny-random-qwen3 | Params: 4.9M | Device: cpu | Bits: 16
+ is is is is is is is is is is is is is is is is is is is is is is is is is is is is is is is is
+```
+
+The same script with a real (small) trained model, also verified on CPU:
+
+```sh
+python examples/quickstart.py HuggingFaceTB/SmolLM2-135M-Instruct --chat
+```
+
+```
+[llmforge] Model: HuggingFaceTB/SmolLM2-135M-Instruct | Params: 135M | Device: cpu | Bits: 16
+The capital of France is Paris.
+```
+
+Larger models like `Qwen/Qwen3-0.6B` (quickstart above) use the same API
+but have not been benchmarked here yet.
+
 ## Configuration Options
 
 ### Device Selection
@@ -202,7 +226,8 @@ BaseEngine
 
 ## Examples
 
-See the `tests/` directory for example scripts:
+Start with [`examples/quickstart.py`](examples/quickstart.py), then see
+the `tests/` directory for more example scripts:
 
 - `quick_run.py` - Basic inference
 - `test_engine.py` - Full engine API test
@@ -242,9 +267,9 @@ You may not use the name "LLMForge" or "ZandrixAI" as part of your own product n
 - [ ] Port or retire the legacy MLX quantization tools (`awq`, `dwq`,
       `dynamic_quant`, `gptq`) — they currently require Apple Silicon + `mlx`
 - [ ] Torch-based unit tests with tiny/mock models running in CI
-- [ ] Verified end-to-end demo with a small model (recorded in this README)
+- [x] Verified end-to-end demo with a small model (recorded in this README)
 - [ ] OpenAI-compatible server polish (`/health` exists today)
-- [ ] v0.2.0 release
+- [ ] v0.2.0 release (in preparation — see CHANGELOG.md)
 
 ## Contributing
 

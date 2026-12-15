@@ -23,6 +23,7 @@ from typing import (
 import torch
 import torch.nn as nn
 import safetensors
+import safetensors.torch  # noqa: F401  (registers safetensors.torch.load_file/save_file)
 
 if os.getenv("MLXLM_USE_MODELSCOPE", "False").lower() == "true":
     try:
