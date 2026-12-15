@@ -101,5 +101,19 @@ class TestTreeUtils(unittest.TestCase):
         self.assertEqual(tree_unflatten(flat), tree)
 
 
+class TestFormatParams(unittest.TestCase):
+    def test_small_models_do_not_print_zero_b(self):
+        import importlib.util
+
+        if importlib.util.find_spec("torch") is None:
+            self.skipTest("base_engine imports torch")
+        from llmforge.base_engine import _format_params
+
+        self.assertEqual(_format_params(4_890_816), "4.9M")
+        self.assertEqual(_format_params(135_000_000), "135M")
+        self.assertEqual(_format_params(600_000_000), "600M")
+        self.assertEqual(_format_params(70_000_000_000), "70.0B")
+
+
 if __name__ == "__main__":
     unittest.main()

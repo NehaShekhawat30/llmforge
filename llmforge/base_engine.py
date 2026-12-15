@@ -20,6 +20,15 @@ except ImportError:
     pass
 
 
+def _format_params(n: int) -> str:
+    """Human-readable parameter count (4.9M, 135M, 0.6B, 70B)."""
+    if n >= 1_000_000_000:
+        return f"{n / 1e9:.1f}B"
+    if n >= 1_000_000:
+        return f"{n / 1e6:.0f}M" if n >= 10_000_000 else f"{n / 1e6:.1f}M"
+    return f"{n / 1e3:.0f}K"
+
+
 def available_devices() -> dict:
     """Return a dict of available devices with info."""
     devices = {"cpu": {"name": "CPU", "available": True}}
@@ -165,7 +174,7 @@ class BaseEngine:
 
         print(
             f"[llmforge] Model: {model_name} | "
-            f"Params: {self.model_params / 1e9:.1f}B | "
+            f"Params: {_format_params(self.model_params)} | "
             f"Device: {self.device} | "
             f"Bits: {bits}"
         )

@@ -1,0 +1,75 @@
+# Changelog
+
+All notable changes to LLMForge are documented here.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.2.0] - Unreleased
+
+First release prepared after a full audit of the inherited codebase.
+Changes landed across three stacked pull requests (#1, #2, #3).
+
+### Added
+
+- `llmforge doctor` — environment report (versions, installed optional
+  dependencies, detected devices, inference readiness), with `--json`
+  output for bug reports. Works without torch/transformers installed.
+- `examples/quickstart.py` — verified end-to-end example (see README demo).
+- Lightweight, torch-free test suite: CLI tests, core-logic tests, and a
+  compile-all-modules guard. Tests needing mlx/torch/models skip cleanly
+  with a reason instead of erroring during collection.
+- README banner, roadmap, and contributing pointers; this changelog and a
+  release checklist (`docs/RELEASE_CHECKLIST.md`).
+
+### Fixed
+
+- `llmforge/server.py` did not compile (a syntax error masked a second
+  indentation error); the advertised server was dead on arrival.
+- Model loading crashed with
+  `AttributeError: module 'safetensors' has no attribute 'torch'`
+  because `safetensors.torch` was never imported. Found by running a real
+  model end to end.
+- `import llmforge`, `llmforge --help`, and `llmforge --version` required
+  torch; public names are now lazy-loaded (PEP 562), API unchanged.
+- CLI usage errors raised tracebacks and bad subcommands exited 0; now
+  usage goes to stderr with exit code 2.
+- Legacy MLX quantization commands (`awq`, `dwq`, `dynamic_quant`, `gptq`)
+  and other missing-dependency paths now exit with a clear, actionable
+  message instead of a traceback.
+- Packaging metadata conflicted (version 0.1.0 vs 0.31.2 inherited from
+  upstream mlx-lm, duplicated `setup.py` metadata, wrong homepage).
+  `pyproject.toml` is now the single source of truth, the version is
+  dynamic from `llmforge/_version.py`, and console scripts live in
+  `[project.scripts]`.
+- `requires-python` claimed `>=3.8` while the code needs 3.10+; aligned
+  to `>=3.10` everywhere.
+- README quickstart examples did not match the real API
+  (`generate()`/`chat()` return strings; there is no `stream=`/`top_p=`
+  kwarg, no `rl.score()`, no `"self_critique"` strategy, no `--bits`
+  CLI flag). Examples corrected and verified.
+- Model parameter count printed as `0.0B` for small models; now formatted
+  as e.g. `4.9M` / `135M` / `0.6B`.
+- Tool parsers used the undeclared `regex` package; added a stdlib `re`
+  fallback and declared the dependency.
+- README install instructions claimed `pip install llmforge`, but that
+  PyPI name belongs to an unrelated placeholder package. Install from
+  source until LLMForge publishes under its own distribution name
+  (see `docs/RELEASE_CHECKLIST.md`).
+
+### Known issues
+
+- CI workflows are gated on the wrong repository name and never run;
+  fixing them requires workflow-file permission (see release checklist).
+- Legacy MLX quantization tools still require Apple Silicon + `mlx`;
+  port-or-retire decision is on the roadmap.
+- Real inference is verified on CPU with small models; large-model,
+  quantization, and multi-device paths are not yet benchmarked.
+
+## [0.1.0]
+
+Initial public version under ZandrixAI: PyTorch-based LLM inference
+(CPU/CUDA/MPS/TPU), quantization and offloading scaffolding, an
+OpenAI-compatible server, LoRA/tuner support, GGUF conversion, and an
+RL self-improvement layer, built on the mlx-lm architecture.
