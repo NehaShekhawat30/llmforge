@@ -1,5 +1,10 @@
 # LLMForge
 
+[![GitHub stars](https://img.shields.io/github/stars/ZandrixAI/llmforge?style=flat)](https://github.com/ZandrixAI/llmforge/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/ZandrixAI/llmforge)](https://github.com/ZandrixAI/llmforge/commits/main)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml)
+[![License](https://img.shields.io/badge/license-LLMForge%20Commercial-orange)](LICENSE)
+
 **LLMForge** is a powerful Python package for text generation and reinforcement learning self-improvement with large language models. Built on PyTorch, it supports CPU, GPU (CUDA), MPS (Apple Silicon), and TPU devices.
 
 ## Key Features
@@ -37,6 +42,16 @@ git clone https://github.com/ZandrixAI/llmforge.git
 cd llmforge
 pip install -e .
 ```
+
+### Check your environment
+
+```sh
+llmforge doctor          # versions, installed deps, detected devices
+llmforge doctor --json   # same report as JSON (handy for bug reports)
+```
+
+`doctor`, `--help` and `--version` work even before the heavy runtime
+dependencies (torch, transformers) are installed.
 
 ## Quick Start
 
@@ -180,7 +195,7 @@ BaseEngine
 
 ## Requirements
 
-- Python 3.8+
+- Python 3.10+
 - PyTorch 2.0+
 - transformers 5.0+
 - Additional dependencies listed in `pyproject.toml`
@@ -222,9 +237,27 @@ With the condition that if you redistribute or sell the software, you must inclu
 
 You may not use the name "LLMForge" or "ZandrixAI" as part of your own product name, brand, or trademark.
 
+## Roadmap
+
+- [ ] Port or retire the legacy MLX quantization tools (`awq`, `dwq`,
+      `dynamic_quant`, `gptq`) — they currently require Apple Silicon + `mlx`
+- [ ] Torch-based unit tests with tiny/mock models running in CI
+- [ ] Verified end-to-end demo with a small model (recorded in this README)
+- [ ] OpenAI-compatible server polish (`/health` exists today)
+- [ ] v0.2.0 release
+
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md),
+then submit a Pull Request. The lightweight test suite runs without torch
+or model downloads:
+
+```sh
+python -m unittest discover -s tests
+```
+
+Tests that need mlx, torch, or a downloaded model skip themselves with a
+reason when those are unavailable.
 
 ## Citation
 

@@ -8,6 +8,7 @@ SUBCOMMANDS = (
     "cache_prompt",
     "chat",
     "convert",
+    "doctor",
     "evaluate",
     "fuse",
     "generate",
@@ -75,7 +76,32 @@ def main(argv=None):
     module_name = subcommand
     if subpackage := _SUBPACKAGES.get(subcommand):
         module_name = f"{subpackage}.{subcommand}"
-    submodule = importlib.import_module(f"llmforge.{module_name}")
+    try:
+        submodule = importlib.import_module(f"llmforge.{module_name}")
+    except ModuleNotFoundError as exc:
+        missing = exc.name or "a required dependency"
+        if missing == "mlx" or missing.startswith("mlx."):
+            print(
+                f"llmforge: '{subcommand}' is a legacy MLX quantization "
+                "tool (Apple Silicon only) that has not been ported to "
+                "the PyTorch backend yet, and the 'mlx' package is not "
+                "installed.\n"
+                "On Apple Silicon you can install it with "
+                "`pip install mlx`; on other platforms use "
+                "`llmforge convert` / the InferenceEngine `bits=` "
+                "option for quantization instead.",
+                file=sys.stderr,
+            )
+        else:
+            print(
+                f"llmforge: '{subcommand}' requires the '{missing}' "
+                "package, which is not installed.\n"
+                "Install the runtime dependencies with "
+                "`pip install llmforge`, or run `llmforge doctor` "
+                "to see what is missing.",
+                file=sys.stderr,
+            )
+        return 1
 
     # Subcommand modules parse sys.argv themselves (argparse), so present
     # them the argv they expect: ["llmforge.<subcommand>", *rest].

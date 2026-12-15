@@ -3,7 +3,10 @@
 import ast
 from typing import Any, Dict, List
 
-import regex as re
+try:
+    import regex as re
+except ImportError:  # regex is optional; patterns are stdlib-compatible
+    import re
 
 """
 Tool parser for Pythonic function call formats.

@@ -8,9 +8,18 @@ import sqlite3
 from typing import Dict, List, Optional
 from pathlib import Path
 
-import numpy as np
-
-from llmforge.inference import InferenceEngine
+try:
+    from llmforge.inference import InferenceEngine
+except ImportError:  # torch/transformers not installed
+    # QualityScorer and MemoryDB below are pure stdlib and stay usable;
+    # only RLEngine (which runs a model) needs the inference stack.
+    class InferenceEngine:  # type: ignore[no-redef]
+        def __init__(self, *args, **kwargs):
+            raise ImportError(
+                "RLEngine requires torch and transformers to run a model. "
+                "Install them with `pip install llmforge`, or run "
+                "`llmforge doctor` to see what is missing."
+            )
 
 
 class QualityScorer:

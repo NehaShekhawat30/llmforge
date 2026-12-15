@@ -1,3 +1,9 @@
+import importlib.util as _ilu
+import unittest as _unittest
+
+if _ilu.find_spec("transformers") is None:
+    raise _unittest.SkipTest("requires transformers")
+
 # Copyright © 2024 Apple Inc.
 
 import json
